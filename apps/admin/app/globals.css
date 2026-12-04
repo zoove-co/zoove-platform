@@ -494,3 +494,17 @@ a.btn { display: inline-flex; align-items: center; text-decoration: none; }
 .cmp-compose .tools { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; justify-content: space-between; }
 .cmp-empty { padding: 48px 18px; text-align: center; color: var(--muted); }
 @media (max-width: 1039px) { .cmp-list { max-height: none; } .cmp-msg { max-width: 92%; } .cmp.open .cmp-list { display: none; } .cmp:not(.open) .cmp-thread { display: none; } }
+
+/* ---- tools and costs ---- */
+.costs { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; margin-bottom: 20px; }
+.cost { padding: 16px 18px; }
+.cost .label { color: var(--muted); font-size: 13.5px; font-weight: 550; }
+.cost .num { font-family: var(--font-display), sans-serif; font-size: 30px; font-weight: 700; letter-spacing: -0.03em; line-height: 1.15; margin-top: 6px; }
+.cost .sub { color: var(--muted); font-size: 13px; margin-top: 4px; }
+.pill.cancelled, .pill.planned { --tone: var(--muted); }
+.pill.soon { --tone: var(--amber); }
+.pill.late { --tone: var(--red); }
+table.list.static tbody tr { cursor: default; }
+.toolname { font-weight: 600; }
+.toolname a { color: inherit; }
+.tablewrap { overflow-x: auto; }

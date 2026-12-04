@@ -384,6 +384,29 @@ export const setAreaActive = (id: string, active: boolean) => api<AdminArea[]>(`
 export const addAreaPincode = (id: string, pincode: string) => api<AdminArea[]>(`/v1/admin/areas/${id}/pincodes`, { method: 'POST', json: { pincode } });
 export const removeAreaPincode = (id: string, pincode: string) => api<AdminArea[]>(`/v1/admin/areas/${id}/pincodes/${pincode}`, { method: 'DELETE' });
 
+// ---- Tools and costs (only admin@zoove.co; the API refuses everyone else) ----
+
+export type ToolCategory = 'hosting' | 'database' | 'email' | 'domain' | 'source_code' | 'mobile' | 'analytics' | 'messaging' | 'workspace' | 'monitoring' | 'other';
+export type ToolStatus = 'active' | 'planned' | 'paused' | 'cancelled';
+export type ToolCycle = 'monthly' | 'yearly' | 'one_time' | 'usage' | 'free';
+export type ToolCurrency = 'USD' | 'INR';
+export type ToolInput = {
+  name: string; category: ToolCategory; purpose: string | null; plan: string | null; status: ToolStatus; billingCycle: ToolCycle;
+  amountMinor: number | null; currency: ToolCurrency; includesGst: boolean; nextDueOn: string | null; accountEmail: string | null; dashboardUrl: string | null; notes: string | null;
+};
+export type Tool = ToolInput & { id: string; daysLeft: number | null; updatedAt: string };
+export type ToolsSummary = {
+  monthly: { currency: ToolCurrency; minor: number }[];
+  activeCount: number;
+  unpriced: number;
+  dueSoon: { id: string; name: string; nextDueOn: string; daysLeft: number }[];
+};
+export type ToolsList = { items: Tool[]; summary: ToolsSummary };
+export const listTools = () => api<ToolsList>('/v1/admin/subscriptions');
+export const createTool = (input: ToolInput) => api<ToolsList>('/v1/admin/subscriptions', { method: 'POST', json: input });
+export const updateTool = (id: string, input: ToolInput) => api<ToolsList>(`/v1/admin/subscriptions/${id}`, { method: 'PUT', json: input });
+export const deleteTool = (id: string) => api<ToolsList>(`/v1/admin/subscriptions/${id}`, { method: 'DELETE' });
+
 // "Needs attention": what the team should act on now. The server only returns the groups this admin may handle.
 export type AttentionItem = { id: string; title: string; detail: string; since: string; href: string; urgent: boolean };
 export type AttentionGroup = { key: string; title: string; hint: string; href: string; items: AttentionItem[] };

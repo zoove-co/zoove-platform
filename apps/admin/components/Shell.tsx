@@ -102,10 +102,11 @@ export function Shell({ signOut, pending, children }: { signOut: () => void; pen
   const onOfferings = path.startsWith('/offerings');
   const onAreas = path.startsWith('/areas');
   const onRewards = path.startsWith('/rewards');
+  const onSubscriptions = path.startsWith('/subscriptions');
   const onAttention = path.startsWith('/attention');
   const onCustomers = path.startsWith('/customers');
   const onComplaints = path.startsWith('/complaints');
-  const other = onComplaints || onAttention || onCustomers || onTeam || onCalc || onDiscounts || onParties || onPackages || onSessions || onOfferings || onAreas || onRewards;
+  const other = onComplaints || onAttention || onCustomers || onTeam || onCalc || onDiscounts || onParties || onPackages || onSessions || onOfferings || onAreas || onRewards || onSubscriptions;
   // Sessions waiting for a trainer, so a cancellation is noticed without opening the page.
   const [waiting, setWaiting] = useState(0);
   const [overdue, setOverdue] = useState(0);
@@ -114,7 +115,9 @@ export function Shell({ signOut, pending, children }: { signOut: () => void; pen
   const [complaints, setComplaints] = useState({ open: 0, urgent: 0 });
   const daily = me !== null;
   const setup = can(me, 'catalog.manage') || can(me, 'discounts.manage') || can(me, 'rewards.manage');
-  const admin = me?.isOwner === true || can(me, 'tools.economics');
+  // The tools and costs page is for one sign-in only. The server checks this too, this only decides whether to show the link.
+  const canSubscriptions = me?.email?.toLowerCase() === 'admin@zoove.co';
+  const admin = me?.isOwner === true || can(me, 'tools.economics') || canSubscriptions;
   // The number on the "Needs attention" tab: everything waiting for the team, red when something is urgent.
   const [attention, setAttention] = useState({ total: 0, urgent: 0 });
   useEffect(() => {
@@ -235,6 +238,12 @@ export function Shell({ signOut, pending, children }: { signOut: () => void; pen
             <Link href="/economics" aria-current={onCalc ? 'page' : undefined}>
               {Icons.calc}
               Economics calculator
+            </Link>
+          ) : null}
+          {canSubscriptions ? (
+            <Link href="/subscriptions" aria-current={onSubscriptions ? 'page' : undefined}>
+              {Icons.wallet}
+              Tools &amp; costs
             </Link>
           ) : null}
         </nav>

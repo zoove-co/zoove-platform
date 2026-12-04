@@ -41,7 +41,7 @@ export function Wordmark({ className = '' }: { className?: string }) {
   );
 }
 
-export function Field({ label, hint, error, group, children }: { label: string; hint?: string; error?: string | undefined; group?: boolean; children: ReactNode }) {
+export function Field({ label, hint, error, group, wide, children }: { label: string; hint?: string; error?: string | undefined; group?: boolean; wide?: boolean; children: ReactNode }) {
   const body = (
     <>
       {children}
@@ -59,7 +59,7 @@ export function Field({ label, hint, error, group, children }: { label: string; 
     );
   }
   return (
-    <label className="field">
+    <label className={wide ? 'field full' : 'field'}>
       <span>{label}</span>
       {body}
     </label>
@@ -96,6 +96,7 @@ export const Icons = {
   id: icon(<><rect x="3" y="5" width="18" height="14" rx="2.5" /><circle cx="9" cy="11" r="2" /><path d="M6.5 16c.4-1.4 1.4-2 2.5-2s2.1.6 2.5 2M14.5 10h4M14.5 13.5h3" /></>, 17),
   card: icon(<><rect x="3" y="5" width="18" height="14" rx="2.5" /><path d="M3 10h18M7 15h4" /></>, 17),
   face: icon(<><circle cx="12" cy="12" r="8.5" /><path d="M9 10h.01M15 10h.01M8.8 14.5c.8 1 1.9 1.5 3.2 1.5s2.4-.5 3.2-1.5" /></>, 17),
+  wallet: icon(<><path d="M4 7.5A2.5 2.5 0 0 1 6.5 5H18a1.5 1.5 0 0 1 1.5 1.5V9" /><rect x="3.5" y="8" width="17" height="11.5" rx="2.5" /><path d="M20.5 12.5h-3.2a1.8 1.8 0 0 0 0 3.6h3.2" /></>),
   file: icon(<><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8l-5-5Z" /><path d="M14 3v5h5" /></>, 17),
 };
 

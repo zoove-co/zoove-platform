@@ -10,6 +10,7 @@ import { AttentionModule } from './attention/attention.module';
 import { AddressesModule } from './addresses/addresses.module';
 import { BookingsModule } from './bookings/bookings.module';
 import { AreasAdminModule } from './areas-admin/areas-admin.module';
+import { SubscriptionsAdminModule } from './subscriptions-admin/subscriptions-admin.module';
 import { CustomersAdminModule } from './customers-admin/customers-admin.module';
 import { CatalogModule } from './catalog/catalog.module';
 import { ComplaintsModule } from './complaints/complaints.module';
@@ -58,6 +59,7 @@ import { TrainersModule } from './trainers/trainers.module';
     BookingsModule,
     CustomersAdminModule,
     AreasAdminModule,
+    SubscriptionsAdminModule,
     CustomerModule,
     TrainersModule,
     TeamModule,
